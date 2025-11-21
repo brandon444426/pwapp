@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar · Vinatería La Cava</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <span class="logo">🍷</span>
+    <div class="titles">
+      <h1>Vinatería La Cava</h1>
+      <p>Registro</p>
+    </div>
+  </div>
+  <div class="actions">
+    <span id="user-label"></span>
+    <div class="action-buttons">
+      <a class="btn" href="index.html">Catálogo</a>
+      <a id="btn-login" class="btn" href="login.html">Ingresar</a>
+      <button id="btn-admin" class="btn btn-secondary" hidden>Administración</button>
+      <button id="btn-logout" class="btn" hidden>Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="panel">
+    <div class="panel-body">
+      <form id="register-form" class="form" autocomplete="off">
+        <div class="grid-2">
+          <div class="form-row">
+            <label for="register-nombre">Nombre</label>
+            <input id="register-nombre" type="text" required>
+          </div>
+          <div class="form-row">
+            <label for="register-ap-paterno">Apellido paterno</label>
+            <input id="register-ap-paterno" type="text" required>
+          </div>
+          <div class="form-row">
+            <label for="register-ap-materno">Apellido materno</label>
+            <input id="register-ap-materno" type="text" required>
+          </div>
+          <div class="form-row">
+            <label for="register-email">Correo</label>
+            <input id="register-email" type="email" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="register-password">Contraseña</label>
+          <input id="register-password" type="password" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Registrarse</button>
+          <a class="btn" href="index.html">Cancelar</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="sw-register.js" defer></script>
+<script src="auth.js" defer></script>
+</body>
+</html>

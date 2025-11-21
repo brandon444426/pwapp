@@ -1,0 +1,10 @@
+{
+  "name": "Vinatería La Cava",
+  "short_name": "La Cava",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f0f12",
+  "theme_color": "#8a1622",
+  "description": "Catálogo de vinatería con administración",
+  "icons": []
+}

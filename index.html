@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinatería La Cava</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <span class="logo">🍷</span>
+    <div class="titles">
+      <h1>Vinatería La Cava</h1>
+      <p>Catálogo seleccionado de vinos</p>
+    </div>
+  </div>
+  <div class="actions">
+    <span id="user-label"></span>
+    <div class="action-buttons">
+      <a id="btn-login" class="btn btn-cta" href="login.html">Ingresar</a>
+      <a id="btn-register" class="btn btn-cta" href="register.html">Registrar</a>
+      <button id="btn-admin" class="btn btn-secondary" hidden>Administración</button>
+      <button id="btn-logout" class="btn" hidden>Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="controls" aria-label="Controles de catálogo">
+    <div class="control-group">
+      <label for="type">Tipo</label>
+      <select id="type">
+        <option value="todos">Todos</option>
+        <option value="tinto">Tinto</option>
+        <option value="blanco">Blanco</option>
+        <option value="rosado">Rosado</option>
+        <option value="espumoso">Espumoso</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="sort">Ordenar</label>
+      <select id="sort">
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+  </section>
+
+
+  <section id="admin-panel" class="panel" hidden>
+    <div class="tabs">
+      <button class="tab" data-admin-tab="usuarios">Usuarios</button>
+      <button class="tab" data-admin-tab="productos">Productos</button>
+    </div>
+    <div class="panel-body">
+      <div id="admin-usuarios" class="admin-section">
+        <form id="users-form" class="form">
+          <input id="user-id" type="hidden">
+          <div class="grid-2">
+            <div class="form-row">
+              <label for="user-nombre">Nombre</label>
+              <input id="user-nombre" type="text" required>
+            </div>
+            <div class="form-row">
+              <label for="user-ap-paterno">Apellido paterno</label>
+              <input id="user-ap-paterno" type="text" required>
+            </div>
+            <div class="form-row">
+              <label for="user-ap-materno">Apellido materno</label>
+              <input id="user-ap-materno" type="text" required>
+            </div>
+            <div class="form-row">
+              <label for="user-email">Correo</label>
+              <input id="user-email" type="email" required>
+            </div>
+            <div class="form-row">
+              <label for="user-password">Contraseña</label>
+              <input id="user-password" type="password" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="user-role">Rol</label>
+            <select id="user-role">
+              <option value="user">Usuario</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" id="users-cancel" class="btn">Cancelar</button>
+          </div>
+        </form>
+        <div id="users-list" class="table"></div>
+      </div>
+
+      <div id="admin-productos" class="admin-section" hidden>
+        <form id="products-form" class="form">
+          <input id="product-id" type="hidden">
+          <div class="grid-2">
+            <div class="form-row"><label for="product-nombre">Nombre</label><input id="product-nombre" required></div>
+            <div class="form-row"><label for="product-anio">Año</label><input id="product-anio" type="number" required></div>
+            <div class="form-row"><label for="product-tipo">Tipo</label>
+              <select id="product-tipo">
+                <option value="tinto">Tinto</option>
+                <option value="blanco">Blanco</option>
+                <option value="rosado">Rosado</option>
+                <option value="espumoso">Espumoso</option>
+              </select>
+            </div>
+            <div class="form-row"><label for="product-region">Región</label><input id="product-region" required></div>
+            <div class="form-row"><label for="product-uva">Uva</label><input id="product-uva" required></div>
+            <div class="form-row"><label for="product-precio">Precio</label><input id="product-precio" type="number" required></div>
+          </div>
+          <div class="form-row"><label for="product-descripcion">Descripción</label><textarea id="product-descripcion" rows="3"></textarea></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" id="products-cancel" class="btn">Cancelar</button>
+          </div>
+        </form>
+        <div id="products-list" class="table"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalogo" aria-label="Listado de vinos">
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Selección curada para ocasiones especiales</p>
+</footer>
+
+<script src="sw-register.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
